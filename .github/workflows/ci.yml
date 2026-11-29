@@ -4,7 +4,7 @@ name: ci
 
 on:
   pull_request:
-    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
 
 permissions:
   actions: read
@@ -17,11 +17,13 @@ concurrency:
 
 jobs:
   ci:
+    if: ${{ !github.event.pull_request.draft }}
     uses: ./.github/workflows/checks.yml
 
   # Tests of tools/repo-advisories/check.sh against a fake GitHub API. Only
   # here: the script is code of this repository, not of the callers.
   advisory-tests:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
